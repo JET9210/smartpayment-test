@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartPayment Test</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- ▼ここで本物のPayPay JS SDKを読み込み -->
+  <script src="https://static.paypay.ne.jp/libs/smart-payment-js-sdk/2.39.0/smart-payment-js-sdk.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>SmartPayment Test</h1>
+    <div class="input-row">
+      <input id="merchantPaymentId" type="text" placeholder="merchantPaymentId" />
+      <button id="applyBtn">適用</button>
+    </div>
+    <div class="btn-row">
+      <button class="blue" id="ppInit">pp.init</button>
+      <button class="blue" id="ppGetAuthSts">pp.getAuthSts</button>
+      <button class="blue" id="ppGetLoginUrl">pp.getLoginUrl</button>
+      <button class="red" id="paypayLogin">PayPayログイン</button>
+      <button class="green" id="sbpsStart">SBPS開始要求</button>
+      <button class="blue" id="ppCreateOrder">pp.createOrder</button>
+      <button class="green" id="sbpsComplete">SBPS完了要求</button>
+    </div>
+    <div class="log-section">
+      <label>ログ表示</label>
+      <pre id="logArea"></pre>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
