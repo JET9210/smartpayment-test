@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>Callback</title>
+<style>
+  body{font-family:system-ui;margin:24px}
+  pre{background:#f5f5f5;padding:12px;border-radius:8px;overflow:auto}
+  .ok{color:#0a7d32}.ng{color:#b00020}
+</style>
+<h1>Callback</h1>
+<p id="status"></p>
+<pre id="out"></pre>
+<script>
+  const p = new URLSearchParams(location.search);
+  document.getElementById('out').textContent =
+    JSON.stringify(Object.fromEntries(p.entries()), null, 2);
+  const ok = p.get('status')==='complete' || p.get('result')==='SUCCESS';
+  document.getElementById('status').innerHTML =
+    ok ? '<b class="ok">決済完了（ダミー）</b>' : '<b class="ng">状態未確定</b>';
+</script>
